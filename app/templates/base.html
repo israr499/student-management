@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A local Student Management System built with Flask and SQLite.">
+    <title>{% block title %}Student Management System{% endblock %} | Campus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <nav class="container nav-content" aria-label="Main navigation">
+        <a class="brand" href="{{ url_for('students.index') }}"><span class="brand-mark" aria-hidden="true">C</span><span>Campus<span class="brand-subtitle">Student Management</span></span></a>
+        <a class="nav-directory" href="{{ url_for('students.index') }}">Student directory</a>
+      </nav>
+    </header>
+    <main class="container main-content" id="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="container site-footer">
+      <span>Student Management System</span>
+      <span class="version" aria-label="Application version">Version {{ config.APP_VERSION }}</span>
+    </footer>
+  </body>
+</html>
