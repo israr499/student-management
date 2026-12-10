@@ -1,0 +1,26 @@
+UTC: 2026-12-10T19:47:48.033931+00:00
+Command: terraform validate -no-color
+Exit code: 1
+
+
+Error: Failed to load plugin schemas
+
+Error while loading schemas for plugin components: Failed to obtain provider
+schema: Could not load the schema for provider
+registry.terraform.io/kreuzwerker/docker: failed to instantiate provider
+"registry.terraform.io/kreuzwerker/docker" to obtain schema: Unrecognized
+remote plugin message: 
+Failed to read any lines from plugin's stdout
+This usually means
+  the plugin was not compiled for this architecture,
+  the plugin is missing dynamic-link libraries necessary to run,
+  the plugin is not executable by this process due to file permissions, or
+  the plugin failed to negotiate the initial go-plugin protocol handshake
+
+Additional notes about plugin:
+  Path: .terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2
+  Mode: -rwxr-xr-x
+  Owner: 1000 [agent] (current: 1000 [agent])
+  Group: 1000 [agent] (current: 1000 [agent])
+  ELF architecture: EM_X86_64 (current architecture: amd64)
+..

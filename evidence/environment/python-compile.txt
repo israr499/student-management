@@ -1,0 +1,5 @@
+ACTUAL FINAL-SOURCE EXECUTION, release 1.1.0
+Command: /workspace/scratch/52c2aa2ccdfb/student-management-devops/.venv/bin/python -m compileall -q app tests scripts wsgi.py
+
+
+Exit code: 0

@@ -1,0 +1,47 @@
+2026-12-11T00:47:58.182+0500 [INFO]  Terraform version: 1.9.8
+2026-12-11T00:47:58.182+0500 [DEBUG] using github.com/hashicorp/go-tfe v1.58.0
+2026-12-11T00:47:58.182+0500 [DEBUG] using github.com/hashicorp/hcl/v2 v2.20.0
+2026-12-11T00:47:58.182+0500 [DEBUG] using github.com/hashicorp/terraform-svchost v0.1.1
+2026-12-11T00:47:58.182+0500 [DEBUG] using github.com/zclconf/go-cty v1.14.4
+2026-12-11T00:47:58.182+0500 [INFO]  Go runtime version: go1.22.7
+2026-12-11T00:47:58.182+0500 [INFO]  CLI args: []string{"/workspace/scratch/52c2aa2ccdfb/.tooling/bin/terraform", "validate", "-no-color"}
+2026-12-11T00:47:58.182+0500 [DEBUG] Attempting to open CLI config file: /home/agent/.terraformrc
+2026-12-11T00:47:58.182+0500 [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-12-11T00:47:58.182+0500 [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-12-11T00:47:58.182+0500 [DEBUG] ignoring non-existing provider search directory /home/agent/.terraform.d/plugins
+2026-12-11T00:47:58.182+0500 [DEBUG] ignoring non-existing provider search directory /home/agent/.local/share/terraform/plugins
+2026-12-11T00:47:58.182+0500 [DEBUG] ignoring non-existing provider search directory /usr/local/share/terraform/plugins
+2026-12-11T00:47:58.182+0500 [DEBUG] ignoring non-existing provider search directory /usr/share/terraform/plugins
+2026-12-11T00:47:58.183+0500 [INFO]  CLI command args: []string{"validate", "-no-color"}
+2026-12-11T00:47:58.230+0500 [DEBUG] checking for provisioner in "."
+2026-12-11T00:47:58.230+0500 [DEBUG] checking for provisioner in "/workspace/scratch/52c2aa2ccdfb/.tooling/bin"
+2026-12-11T00:47:58.230+0500 [DEBUG] created provider logger: level=debug
+2026-12-11T00:47:58.230+0500 [INFO]  provider: configuring client automatic mTLS
+2026-12-11T00:47:58.244+0500 [DEBUG] provider: starting plugin: path=.terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2 args=[".terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2"]
+2026-12-11T00:47:58.244+0500 [DEBUG] provider: plugin started: path=.terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2 pid=17
+2026-12-11T00:47:58.244+0500 [DEBUG] provider: waiting for RPC address: plugin=.terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2
+2026-12-11T00:47:58.255+0500 [ERROR] provider.terraform-provider-docker_v3.6.2: plugin init error: error="listen unix /tmp/plugin1743607987: socket: operation not permitted" timestamp="2026-12-11T00:47:58.255+0500"
+2026-12-11T00:47:58.255+0500 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2 id=17
+
+Error: Failed to load plugin schemas
+
+Error while loading schemas for plugin components: Failed to obtain provider
+schema: Could not load the schema for provider
+registry.terraform.io/kreuzwerker/docker: failed to instantiate provider
+"registry.terraform.io/kreuzwerker/docker" to obtain schema: Unrecognized
+remote plugin message: 
+Failed to read any lines from plugin's stdout
+This usually means
+  the plugin was not compiled for this architecture,
+  the plugin is missing dynamic-link libraries necessary to run,
+  the plugin is not executable by this process due to file permissions, or
+  the plugin failed to negotiate the initial go-plugin protocol handshake
+
+Additional notes about plugin:
+  Path: .terraform/providers/registry.terraform.io/kreuzwerker/docker/3.6.2/linux_amd64/terraform-provider-docker_v3.6.2
+  Mode: -rwxr-xr-x
+  Owner: 1000 [agent] (current: 1000 [agent])
+  Group: 1000 [agent] (current: 1000 [agent])
+  ELF architecture: EM_X86_64 (current architecture: amd64)
+..
+2026-12-11T00:47:58.255+0500 [WARN]  provider: plugin failed to exit gracefully

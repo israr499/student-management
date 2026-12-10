@@ -1,0 +1,13 @@
+flowchart TD
+    A[Developer and Git branches] --> B[GitHub repository]
+    B --> C[GitHub Actions]
+    C --> D[Pytest and Docker build]
+    E[Terraform] --> F[Docker network]
+    E --> G[Persistent database volume]
+    H[Ansible] --> I[Python dependencies and .env]
+    I --> J[Docker Compose]
+    F --> J
+    J --> K[Flask and Gunicorn]
+    K --> G
+    L[Browser at localhost:5000] --> K
+

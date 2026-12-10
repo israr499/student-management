@@ -1,0 +1,36 @@
+ACTUAL EXECUTION - same local Linux workspace, unchanged playbook and inputs
+Command: ansible-playbook -i ansible/inventory.ini ansible/playbook.yml
+
+
+PLAY [Configure the local Student Management application environment] **********
+
+TASK [Create private configuration and runtime directories] ********************
+ok: [localhost] => (item={'path': '.secrets', 'mode': '0700'})
+ok: [localhost] => (item={'path': 'instance', 'mode': '0750'})
+ok: [localhost] => (item={'path': 'evidence/local', 'mode': '0755'})
+
+TASK [Create an isolated Python application environment] ***********************
+ok: [localhost]
+
+TASK [Install the application and test dependencies] ***************************
+ok: [localhost]
+
+TASK [Load or generate a persistent Flask signing secret] **********************
+ok: [localhost]
+
+TASK [Enforce permissions on the saved signing secret] *************************
+ok: [localhost]
+
+TASK [Configure the application environment for Docker Compose] ****************
+ok: [localhost]
+
+TASK [Show the configured browser address] *************************************
+ok: [localhost] => {
+    "msg": "Configuration ready. After Terraform apply and Docker Compose deployment, open http://localhost:5000."
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+Exit code: 0

@@ -1,0 +1,44 @@
+ACTUAL FINAL-SOURCE EXECUTION, release 1.1.0
+Command: /workspace/scratch/52c2aa2ccdfb/student-management-devops/.venv/bin/python -m pytest -v --junitxml=evidence/environment/pytest-results.xml
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /workspace/scratch/52c2aa2ccdfb/student-management-devops/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/52c2aa2ccdfb/student-management-devops
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 28 items
+
+tests/test_students.py::test_empty_directory_is_accessible PASSED        [  3%]
+tests/test_students.py::test_add_student_persists_record_and_redirects PASSED [  7%]
+tests/test_students.py::test_view_lists_multiple_students PASSED         [ 10%]
+tests/test_students.py::test_update_changes_existing_student PASSED      [ 14%]
+tests/test_students.py::test_delete_confirmation_does_not_mutate_and_post_removes PASSED [ 17%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[name-] PASSED [ 21%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[name-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 25%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[email-invalid-email] PASSED [ 28%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[email-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com] PASSED [ 32%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[course- ] PASSED [ 35%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[semester-0] PASSED [ 39%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[semester-9] PASSED [ 42%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[semester-seven] PASSED [ 46%]
+tests/test_students.py::test_invalid_input_is_rejected_without_insert[semester-1.5] PASSED [ 50%]
+tests/test_students.py::test_duplicate_email_is_case_insensitive PASSED  [ 53%]
+tests/test_students.py::test_duplicate_email_update_preserves_previous_values PASSED [ 57%]
+tests/test_students.py::test_invalid_update_keeps_original_record PASSED [ 60%]
+tests/test_students.py::test_missing_records_return_404[/students/999/edit] PASSED [ 64%]
+tests/test_students.py::test_missing_records_return_404[/students/999/delete] PASSED [ 67%]
+tests/test_students.py::test_missing_records_return_404[/missing] PASSED [ 71%]
+tests/test_students.py::test_missing_or_invalid_csrf_token_is_rejected PASSED [ 75%]
+tests/test_students.py::test_non_ascii_csrf_token_is_rejected_without_server_error PASSED [ 78%]
+tests/test_students.py::test_name_is_escaped_and_sql_characters_remain_data PASSED [ 82%]
+tests/test_students.py::test_whitespace_is_trimmed_and_email_normalized PASSED [ 85%]
+tests/test_students.py::test_health_endpoint_checks_database_and_reports_version PASSED [ 89%]
+tests/test_students.py::test_health_returns_unavailable_when_schema_is_missing PASSED [ 92%]
+tests/test_students.py::test_records_survive_recreating_application PASSED [ 96%]
+tests/test_students.py::test_database_constraint_rejects_out_of_range_semester PASSED [100%]
+
+- generated xml file: /workspace/scratch/52c2aa2ccdfb/student-management-devops/evidence/environment/pytest-results.xml -
+============================== 28 passed in 0.39s ==============================
+
+Exit code: 0

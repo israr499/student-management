@@ -1,0 +1,45 @@
+[2026-12-11 00:51:48 +0500] [6] [INFO] Starting gunicorn 23.0.0
+[2026-12-11 00:51:48 +0500] [6] [INFO] Listening at: http://127.0.0.1:5055 (6)
+[2026-12-11 00:51:48 +0500] [6] [INFO] Using worker: gthread
+[2026-12-11 00:51:48 +0500] [7] [INFO] Booting worker with pid: 7
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET /health HTTP/1.1" 200 50 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET /health HTTP/1.1" 200 50 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET /students/add HTTP/1.1" 200 3256 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "POST /students/add HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET / HTTP/1.1" 200 3063 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET / HTTP/1.1" 200 2963 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET /students/1/edit HTTP/1.1" 200 3339 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "POST /students/1/edit HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET / HTTP/1.1" 200 3087 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET /students/1/delete HTTP/1.1" 200 1859 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "POST /students/1/delete HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET / HTTP/1.1" 200 2229 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET /students/add HTTP/1.1" 200 3256 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "POST /students/add HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:48 +0500] "GET / HTTP/1.1" 200 3064 "-" "Python-urllib/3.12"
+[2026-12-11 00:51:48 +0500] [6] [INFO] Handling signal: term
+[2026-12-11 00:51:49 +0500] [7] [INFO] Worker exiting (pid: 7)
+[2026-12-11 00:51:49 +0500] [6] [INFO] Shutting down: Master
+[2026-12-11 00:51:50 +0500] [10] [INFO] Starting gunicorn 23.0.0
+[2026-12-11 00:51:50 +0500] [10] [INFO] Listening at: http://127.0.0.1:5055 (10)
+[2026-12-11 00:51:50 +0500] [10] [INFO] Using worker: gthread
+[2026-12-11 00:51:50 +0500] [11] [INFO] Booting worker with pid: 11
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET /health HTTP/1.1" 200 50 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET /health HTTP/1.1" 200 50 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET /students/add HTTP/1.1" 200 3256 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "POST /students/add HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET / HTTP/1.1" 200 3763 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET / HTTP/1.1" 200 3663 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET /students/3/edit HTTP/1.1" 200 3339 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "POST /students/3/edit HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET / HTTP/1.1" 200 3787 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET /students/3/delete HTTP/1.1" 200 1859 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "POST /students/3/delete HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET / HTTP/1.1" 200 3066 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET / HTTP/1.1" 200 2964 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET /students/2/delete HTTP/1.1" 200 1848 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "POST /students/2/delete HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+127.0.0.1 - - [11/Dec/2026:00:51:50 +0500] "GET / HTTP/1.1" 200 2229 "-" "Python-urllib/3.12"
+[2026-12-11 00:51:50 +0500] [10] [INFO] Handling signal: term
+[2026-12-11 00:51:51 +0500] [11] [INFO] Worker exiting (pid: 11)
+[2026-12-11 00:51:51 +0500] [10] [INFO] Shutting down: Master

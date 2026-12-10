@@ -1,0 +1,6 @@
+UTC: 2026-12-10T19:47:02.066893+00:00
+Command: ansible-playbook -i ansible/inventory.ini ansible/playbook.yml --syntax-check
+Exit code: 0
+
+
+playbook: ansible/playbook.yml

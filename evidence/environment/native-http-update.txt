@@ -1,0 +1,19 @@
+ACTUAL EXECUTION: native Gunicorn on local Linux, NOT a Docker container.
+Before update: app/version.py = 1.0.0
+PASS health: application 1.0.0; SQLite available
+PASS add: temporary student created
+PASS view: student appears in directory
+PASS update: name, course and semester changed
+PASS delete: temporary student removed
+All live HTTP checks passed.
+Created a sentinel student through HTTP before the update.
+Updated app/version.py to 1.1.0. Rebuild and recreate the container to deploy it.
+PASS health: application 1.1.0; SQLite available
+PASS add: temporary student created
+PASS view: student appears in directory
+PASS update: name, course and semester changed
+PASS delete: temporary student removed
+All live HTTP checks passed.
+PASS persistence: pre-update student survived server replacement and release 1.1.0.
+Cleanup: removed the sentinel student.
+Exit code: 0

@@ -1,0 +1,5 @@
+ACTUAL EXECUTION in supplied Linux workspace
+Command: /workspace/scratch/52c2aa2ccdfb/.tooling/bin/docker compose config --quiet
+
+
+Exit code: 0

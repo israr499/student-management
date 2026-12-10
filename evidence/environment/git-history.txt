@@ -1,0 +1,26 @@
+ACTUAL LOCAL GIT HISTORY
+Snapshot before the final documentation-packaging commit. Full history is preserved in the Git bundle.
+
+Command: git branch --list
+  development
+  feature/student-crud
+* main
+
+Command: git log --oneline --graph --decorate --all
+*   80e4b70 (HEAD -> main, tag: v1.1.0) merge: promote verified native release 1.1.0
+|\  
+| * 1d73819 (development) feat: verify live release update and add reproducible demo helpers
+* | 9ada729 (tag: v1.0.0) merge: promote tested application and DevOps configuration
+|\| 
+| * e9128f0 merge: integrate student CRUD feature into development
+|/| 
+| * d230d62 (feature/student-crud) ops: connect Terraform infrastructure to Ansible and Compose
+| * 8c52dc6 test: add 28 application tests and Docker build workflow
+| * 8b5f7ed feat: implement validated SQLite student CRUD and Bootstrap interface
+|/  
+* 13f0315 docs: define assignment architecture and repository conventions
+
+Command: git tag --list
+v1.0.0
+v1.1.0
+

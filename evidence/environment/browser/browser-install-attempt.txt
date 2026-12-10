@@ -1,0 +1,17 @@
+Actual browser-install attempt
+
+Command: python3 -m playwright install chromium
+Installed Playwright Python package: 1.62.0
+Requested browser: Chrome for Testing 151.0.7922.34 (Playwright chromium v1234)
+Download URL: https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+Observed result: HTTP 403; response title Site Unavailable and message Unable to access this site.
+Automatic repeated download attempts were stopped.
+The existing /usr/bin/chromium wrapper cannot start because /usr/lib/chromium/chromium is missing.
+No browser screenshots were produced by this failed attempt.
+
+Official Debian package fallback
+Downloaded chromium_156.0.8078.129-1~deb13u1_amd64.deb and chromium-common_156.0.8078.129-1~deb13u1_amd64.deb from https://deb.debian.org/debian/pool/main/c/chromium/.
+Extracted into scratch with dpkg-deb -x; no system package installation or privilege escalation.
+ldd reported all shared libraries available.
+Actual Chromium launch failed: FATAL process_singleton_posix.cc socket() failed: Operation not permitted (1).
+No attempt was made to bypass the execution environment IPC restriction. Browser evidence remains blocked; no screenshots were produced.

@@ -1,0 +1,158 @@
+Text extracted from the supplied SEN-429 Assignment2 PDF. This is reference text, not a replacement for the original assignment.
+
+Page 1
+Page 1 of 4 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CEP ATTRIBUTES 
+ 
+WPs Statement 
+WP1 Depth of Knowledge Required 
+WP7 Interdependence 
+ 
+ 
+CLO # CLO Statement Bloom’s Taxonomy PLO # 
+2 
+Construct automated CI/CD pipelines, Infrastructure -as-Code, and 
+containerized environments by integrating modern toolchains (Git, 
+Jenkins/GitHub Actions, Docker, K8s, Terraform). 
+C3  P3 
+ 
+Read Carefully:  
+• The deadline for this assignment is before or on Sunday, 13th December, 2026.  
+  
+1. This is an individual assignment. Every student must implement their own solution. 
+2. Students may use free and open-source tools. 
+3. Paid cloud services are not mandatory. 
+4. All configurations must be submitted as editable source files. 
+5. Screenshots alone will not be accepted as proof of implementation. 
+6. Late submission will not be accepted. Any assignment submitted after the cutoff time will 
+receive zero.  
+ 
+1. Assignment Scenario 
+You are working as a DevOps engineer in a software development company. The company has 
+developed a simple web-based Student Management System. 
+ 
+Your responsibility is to implement an automated DevOps workflow that allows developers to: 
+ Manage application source code. 
+ Automatically build the application. 
+ Perform automated testing. 
+ Containerize the application. 
+ Provision infrastructure. 
+ Deploy the application. 
+                   BAHRIA UNIVERSITY (KARACHI CAMPUS) 
+ASSIGNMENT # 2 – FALL 2026 
+ 
+DEVOPS (SEN-429) 
+[CLO-2] 
+Complex Engineering Problem 
+ 
+ 
+Class:      BSE-7 - [A/B/C]                         Submission Deadline: 13th December, 2026 
+Course Instructor:  Engr. Muhammad Faisal                      Marks: 10 
+
+
+Page 2
+Page 2 of 4 
+ 
+Your objective is to implement a working end-to-end DevOps pipeline using appropriate 
+DevOps tools. 
+2. Application Requirements 
+Develop a simple Student Management System (as an example) with the following 
+functionality: 
+1. Add a student. 
+2. View all students. 
+3. Update student information. 
+4. Delete a student. 
+3. Mandatory Implementation Tasks 
+Task 1: Source Code Management  
+Use Git and GitHub. 
+Requirements: 
+ Create a repository. 
+ Upload application source code. 
+ Create main and development branches. 
+ Make at least three meaningful commits. 
+ Create a feature branch. 
+ Merge the feature branch into development. 
+Submission: Repository URL and screenshots. 
+Task 2: Build and Continuous Integration  
+Use Github Action. 
+Requirements: 
+ Automate source-code checkout. 
+ Configure application build. 
+ Execute automated tests. 
+Submission: Github Action file and successful pipeline screenshot. 
+Task 3: Automated Testing and Code Quality  
+Requirements: 
+ Write at least three test cases. 
+ Execute tests automatically. 
+Submission: Test scripts and screenshots of execution output. 
+Task 4: Containerization Using Docker  
+
+Page 3
+Page 3 of 4 
+ 
+Requirements: 
+ Write a Dockerfile. 
+ Build a Docker image. 
+ Run the application inside a container. 
+ Configure port mapping. 
+ Create a Docker Compose file. 
+ Run the application and database services if applicable. 
+Submission: Dockerfile, Compose file and screenshots. 
+Task 5: Infrastructure as Code Using Terraform  
+Requirements: 
+ Install Terraform. 
+ Create Terraform configuration files. 
+ Define at least two meaningful infrastructure resources. 
+ Use input variables. 
+ Configure outputs. 
+ Execute the following commands: 
+terraform init 
+terraform validate 
+terraform plan 
+terraform apply 
+terraform output 
+terraform destroy 
+Use a local infrastructure provider such as Docker, avoiding paid cloud infrastructure. 
+Submission: Terraform files and execution screenshots. 
+Task 6: Configuration Management Using Ansible  
+Requirements: 
+ Create an Ansible inventory. 
+ Write an Ansible playbook. 
+ Automate at least two configuration tasks, such as installing dependencies and 
+configuring an application environment. 
+ Execute the playbook successfully. 
+ Demonstrate idempotency. 
+Submission: Inventory, playbook and execution output. 
+Task 7: Application Deployment  
+Requirements: 
+ Deploy the application using Docker Compose. 
+ Access the running application through a browser. 
+ Verify all four application functions. 
+ Demonstrate updating the application and deploying the updated version. 
+
+Page 4
+Page 4 of 4 
+ 
+Submission: Running application screenshots and deployment configuration. 
+ 
+To submit these answers the deadline is: 
+ 
+Sunday, 13th December, 2026 
+ 
+ 
+If you have any query, feel free to contact at: mfaisal.bukc@bahria.edu.pk  
+ 
+ 
