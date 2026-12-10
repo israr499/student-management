@@ -1,0 +1,33 @@
+name: student-management
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: student-management:local
+    restart: unless-stopped
+    init: true
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Run the Ansible playbook to create .env first}
+      DATABASE_PATH: /data/students.db
+    ports:
+      - "127.0.0.1:${HOST_PORT:-5000}:5000"
+    volumes:
+      - student_data:/data
+    networks:
+      - student_network
+    security_opt:
+      - no-new-privileges:true
+
+# Terraform owns the lifecycle of both resources. Compose only uses them.
+# Run terraform apply before docker compose up.
+volumes:
+  student_data:
+    external: true
+    name: ${SQLITE_VOLUME_NAME:-student-mgmt-data}
+
+networks:
+  student_network:
+    external: true
+    name: ${DOCKER_NETWORK_NAME:-student-mgmt-network}

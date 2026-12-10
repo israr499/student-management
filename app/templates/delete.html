@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Delete student{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('students.index') }}">&larr; Back to directory</a>
+<section class="confirmation-card"><p class="eyebrow">CONFIRM DELETION</p><h1>Delete this student?</h1><p>This will permanently remove the following student record.</p><div class="delete-record"><strong>{{ student.name }}</strong><span>{{ student.email }}</span><span>{{ student.course }} &middot; Semester {{ student.semester }}</span></div><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-actions"><a class="btn btn-light" href="{{ url_for('students.index') }}">Keep student</a><button class="btn btn-danger" type="submit">Delete student</button></div></form></section>
+{% endblock %}
