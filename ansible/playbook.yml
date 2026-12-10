@@ -1,0 +1,54 @@
+---
+- name: Configure the local Student Management application environment
+  hosts: local
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Create private configuration and runtime directories
+      ansible.builtin.file:
+        path: "{{ project_root }}/{{ item.path }}"
+        state: directory
+        mode: "{{ item.mode }}"
+      loop:
+        - { path: .secrets, mode: '0700' }
+        - { path: instance, mode: '0750' }
+        - { path: evidence/local, mode: '0755' }
+
+    - name: Create an isolated Python application environment
+      ansible.builtin.command:
+        argv:
+          - "{{ ansible_playbook_python }}"
+          - -m
+          - venv
+          - "{{ project_root }}/.venv"
+        creates: "{{ project_root }}/.venv/bin/python"
+
+    - name: Install the application and test dependencies
+      ansible.builtin.pip:
+        requirements: "{{ project_root }}/requirements-dev.txt"
+        executable: "{{ project_root }}/.venv/bin/pip"
+        state: present
+
+    - name: Load or generate a persistent Flask signing secret
+      ansible.builtin.set_fact:
+        app_secret_key: "{{ lookup('ansible.builtin.password', project_root + '/.secrets/flask-secret', length=64, chars=['ascii_letters', 'digits']) }}"
+      no_log: true
+
+    - name: Enforce permissions on the saved signing secret
+      ansible.builtin.file:
+        path: "{{ project_root }}/.secrets/flask-secret"
+        state: file
+        mode: '0600'
+
+    - name: Configure the application environment for Docker Compose
+      ansible.builtin.template:
+        src: app.env.j2
+        dest: "{{ project_root }}/.env"
+        mode: '0600'
+      no_log: true
+      diff: false
+
+    - name: Show the configured browser address
+      ansible.builtin.debug:
+        msg: "Configuration ready. After Terraform apply and Docker Compose deployment, open http://localhost:{{ host_port }}."
