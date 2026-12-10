@@ -1,0 +1,7 @@
+---
+# Defaults match terraform/terraform.tfvars. Passing Terraform's ansible_vars
+# output as an extra-vars JSON file ensures edits are propagated automatically.
+project_root: "{{ playbook_dir | dirname }}"
+docker_network_name: student-mgmt-network
+sqlite_volume_name: student-mgmt-data
+host_port: 5000

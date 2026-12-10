@@ -1,0 +1,75 @@
+name: Student Management CI
+
+on:
+  push:
+    branches: [main, development, 'feature/**']
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install application and test dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Check Python syntax
+        run: python -m compileall -q app tests wsgi.py
+
+      - name: Run automated tests
+        run: python -m pytest -v --junitxml=test-results.xml
+
+      - name: Build application Docker image
+        run: docker build --tag student-management:${{ github.sha }} .
+
+      - name: Smoke-test the built container
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker volume create student-ci-data
+          docker run --detach --name student-ci \
+            --publish 127.0.0.1:5000:5000 \
+            --mount source=student-ci-data,target=/data \
+            --env SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')" \
+            student-management:${{ github.sha }}
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:5000/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs student-ci
+          exit 1
+
+      - name: Remove smoke-test container and volume
+        if: always()
+        run: |
+          docker rm --force student-ci || true
+          docker volume rm student-ci-data || true
+
+      - name: Save pytest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-results
+          path: test-results.xml
+          if-no-files-found: warn

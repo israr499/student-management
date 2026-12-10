@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit student' if editing else 'Add student' }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('students.index') }}">&larr; Back to directory</a>
+<section class="form-layout">
+  <div class="form-intro"><p class="eyebrow">STUDENT DETAILS</p><h1>{{ 'Edit student' if editing else 'Add a student' }}</h1><p class="lead-copy">{{ 'Review the details below and save your changes.' if editing else 'Create a student record with the details below.' }}</p><p class="form-note">All fields are required. Each student must have a unique email address.</p></div>
+  <div class="form-card">
+    {% if errors %}<div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div>{% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-4"><label class="form-label" for="name">Full name</label><input class="form-control{% if errors.name %} is-invalid{% endif %}" id="name" name="name" type="text" minlength="2" maxlength="100" value="{{ student.name }}" placeholder="e.g. Mir Hamza" required autocomplete="name"{% if errors.name %} aria-invalid="true" aria-describedby="name-error"{% endif %}>{% if errors.name %}<div class="invalid-feedback" id="name-error">{{ errors.name }}</div>{% endif %}</div>
+      <div class="mb-4"><label class="form-label" for="email">Email address</label><input class="form-control{% if errors.email %} is-invalid{% endif %}" id="email" name="email" type="email" maxlength="254" value="{{ student.email }}" placeholder="student@example.com" required autocomplete="email"{% if errors.email %} aria-invalid="true" aria-describedby="email-error"{% endif %}>{% if errors.email %}<div class="invalid-feedback" id="email-error">{{ errors.email }}</div>{% endif %}</div>
+      <div class="mb-4"><label class="form-label" for="course">Course / degree</label><input class="form-control{% if errors.course %} is-invalid{% endif %}" id="course" name="course" type="text" minlength="2" maxlength="100" value="{{ student.course }}" placeholder="e.g. Software Engineering" required list="courses"{% if errors.course %} aria-invalid="true" aria-describedby="course-error"{% endif %}><datalist id="courses"><option value="Software Engineering"><option value="Computer Science"><option value="Information Technology"></datalist>{% if errors.course %}<div class="invalid-feedback" id="course-error">{{ errors.course }}</div>{% endif %}</div>
+      <div class="mb-4"><label class="form-label" for="semester">Semester</label><select class="form-select{% if errors.semester %} is-invalid{% endif %}" id="semester" name="semester" required{% if errors.semester %} aria-invalid="true" aria-describedby="semester-error"{% endif %}><option value="">Select a semester</option>{% for value in range(1, 9) %}<option value="{{ value }}"{% if student.semester|string == value|string %} selected{% endif %}>Semester {{ value }}</option>{% endfor %}</select>{% if errors.semester %}<div class="invalid-feedback" id="semester-error">{{ errors.semester }}</div>{% endif %}</div>
+      <div class="form-actions"><a class="btn btn-light" href="{{ url_for('students.index') }}">Cancel</a><button class="btn btn-primary" type="submit">{{ 'Save changes' if editing else 'Add student' }}</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

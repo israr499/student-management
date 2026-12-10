@@ -1,0 +1,2 @@
+# Install into a separate .ansible-venv with Python 3.11 or 3.12.
+ansible-core==2.18.6

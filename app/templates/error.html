@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="confirmation-card"><p class="eyebrow">ERROR {{ code }}</p><h1>{{ title }}</h1><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('students.index') }}">Return to directory</a></section>
+{% endblock %}

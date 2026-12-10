@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL CHECK (length(trim(name)) BETWEEN 2 AND 100),
+    email TEXT NOT NULL COLLATE NOCASE UNIQUE
+        CHECK (length(email) BETWEEN 3 AND 254),
+    course TEXT NOT NULL CHECK (length(trim(course)) BETWEEN 2 AND 100),
+    semester INTEGER NOT NULL CHECK (semester BETWEEN 1 AND 8),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

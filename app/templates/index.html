@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Student directory{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">CAMPUS RECORDS</p><h1>Student directory</h1><p class="lead-copy">Keep student details organized and up to date.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('students.add') }}"><span aria-hidden="true">+</span> Add student</a>
+</section>
+<section class="summary-strip" aria-label="Directory overview">
+  <div><span class="summary-number">{{ students|length }}</span><span class="summary-label">Total students</span></div>
+  <p>One place to add, review, and manage student records.</p>
+</section>
+<section class="directory-card" aria-label="Students">
+  <div class="card-heading"><h2>All students</h2><span class="record-count">{{ students|length }} record{% if students|length != 1 %}s{% endif %}</span></div>
+  {% if students %}
+  <div class="table-responsive">
+    <table class="table student-table">
+      <caption class="visually-hidden">All students, most recently added first</caption>
+      <thead><tr><th scope="col">Student</th><th scope="col">Email address</th><th scope="col">Course</th><th scope="col">Semester</th><th scope="col" class="actions-heading">Actions</th></tr></thead>
+      <tbody>{% for student in students %}
+        <tr data-student-id="{{ student.id }}">
+          <td><div class="student-name"><span class="avatar" aria-hidden="true">{{ student.name[0]|upper }}</span><div><strong>{{ student.name }}</strong><span class="student-id">Student #{{ '%03d'|format(student.id) }}</span></div></div></td>
+          <td class="email-cell">{{ student.email }}</td>
+          <td>{{ student.course }}</td>
+          <td><span class="semester-badge">Semester {{ student.semester }}</span></td>
+          <td><div class="row-actions"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('students.edit', student_id=student.id) }}" aria-label="Edit {{ student.name }}">Edit</a><a class="btn btn-outline-danger btn-sm" href="{{ url_for('students.delete', student_id=student.id) }}" aria-label="Delete {{ student.name }}">Delete</a></div></td>
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><span class="empty-icon" aria-hidden="true">+</span><h3>Your directory starts here</h3><p>No students have been added yet. Create your first student record.</p><a class="btn btn-primary" href="{{ url_for('students.add') }}">Add your first student</a></div>
+  {% endif %}
+</section>
+{% endblock %}
