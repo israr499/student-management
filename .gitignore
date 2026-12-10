@@ -1,0 +1,42 @@
+# Python environments, caches and generated database files
+.venv/
+.ansible-venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+instance/
+*.db
+*.db-shm
+*.db-wal
+
+# Machine-specific configuration and credentials
+.env
+.secrets/
+ansible/terraform-vars.json
+
+# Terraform cache/state/plans belong to the computer that created them
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/crash.log
+terraform/override.tf
+terraform/*_override.tf
+
+# Local submission evidence is deliberately reviewed before upload
+evidence/local/
+backups/
+*.log
+
+# Editor and operating-system output
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated distribution packages are delivered separately
+*.zip
+*.bundle
+
