@@ -1,0 +1,2 @@
+# Optional real-browser verification; excluded from normal app/CI dependencies.
+playwright==1.62.0
